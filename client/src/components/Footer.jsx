@@ -1,58 +1,120 @@
-import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
-import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin } from 'lucide-react'
+import { Link } from "react-router-dom";
+import {
+  ArrowUpRight,
+  Instagram,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 
-export default function Footer() {
-  const { t } = useTranslation()
+import { contactDetails } from "../data/contact";
+
+const footerLinks = [
+  { name: "Home", path: "/" },
+  { name: "About Us", path: "/about" },
+  { name: "Our Services", path: "/services" },
+  { name: "Portfolio", path: "/portfolio" },
+  { name: "Contact", path: "/contact" },
+];
+
+function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#0b1020] text-white">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-indigo-600/15 blur-[100px]" />
-      <div className="section-wrap relative py-16 sm:py-20">
-        <div className="grid gap-12 border-b border-white/10 pb-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div>
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-white font-display text-xl font-extrabold text-[#101828]">S<span className="text-indigo-600">.</span></span>
-              <span><span className="block font-display text-xl font-extrabold tracking-[-.06em]">SARVAM</span><span className="mt-1 block text-[9px] font-bold tracking-[.34em] text-slate-400">DIGITALS</span></span>
+    <footer className="bg-[#082b45] text-white">
+      <div className="container-width py-16 md:py-20">
+        <div className="grid gap-12 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-4">
+          <div className="lg:col-span-2">
+            <Link to="/" className="inline-flex items-center">
+              <img
+                src="/sarvam-logo.png"
+                alt="SARVAM Digitals"
+                className="h-auto w-44 rounded-xl bg-white object-contain p-2"
+              />
             </Link>
-            <p className="mt-6 max-w-sm text-sm leading-7 text-slate-400">{t('footer.description')}</p>
-            <div className="mt-6 flex gap-3">
-              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-slate-300 transition hover:border-indigo-400 hover:bg-indigo-500/15 hover:text-white"><Instagram size={17} /></a>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-slate-300 transition hover:border-indigo-400 hover:bg-indigo-500/15 hover:text-white"><Linkedin size={17} /></a>
-              <a href="mailto:hello@sarvamdigitals.com" aria-label="Email" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-slate-300 transition hover:border-indigo-400 hover:bg-indigo-500/15 hover:text-white"><Mail size={17} /></a>
-            </div>
+
+            <h2 className="mt-7 max-w-md text-3xl font-bold leading-tight md:text-4xl">
+              Let's build something
+              <span className="text-cyan-400"> meaningful.</span>
+            </h2>
+
+            <p className="mt-4 max-w-sm text-sm leading-7 text-white/60">
+              We create digital experiences that help businesses grow,
+              connect and stand out online.
+            </p>
+
+            <a
+              href={contactDetails.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow SARVAM Digitals on Instagram"
+              className="mt-7 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition hover:border-cyan-400 hover:bg-cyan-500 hover:text-[#082b45]"
+            >
+              <Instagram size={19} />
+            </a>
           </div>
+
           <div>
-            <h3 className="text-sm font-bold">{t('footer.navigate')}</h3>
-            <div className="mt-6 flex flex-col gap-3.5 text-sm text-slate-400">
-              <Link className="transition hover:text-white" to="/">{t('nav.home')}</Link>
-              <Link className="transition hover:text-white" to="/services">{t('nav.services')}</Link>
-              <Link className="transition hover:text-white" to="/portfolio">{t('nav.portfolio')}</Link>
-              <Link className="transition hover:text-white" to="/pricing">{t('nav.pricing')}</Link>
-            </div>
+            <h3 className="text-sm font-bold">Explore</h3>
+
+            <ul className="mt-6 space-y-4">
+              {footerLinks.map((link) => (
+                <li key={link.path}>
+                  <Link
+                    to={link.path}
+                    className="text-sm text-white/60 transition hover:text-cyan-300"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
+
           <div>
-            <h3 className="text-sm font-bold">{t('footer.services')}</h3>
-            <div className="mt-6 flex flex-col gap-3.5 text-sm text-slate-400">
-              <Link className="transition hover:text-white" to="/services">{t('home.web')}</Link>
-              <Link className="transition hover:text-white" to="/services">{t('home.commerce')}</Link>
-              <Link className="transition hover:text-white" to="/services">{t('home.apps')}</Link>
-              <Link className="transition hover:text-white" to="/services">{t('home.booking')}</Link>
+            <h3 className="text-sm font-bold">Get in Touch</h3>
+
+            <div className="mt-6 space-y-5">
+              <a
+                href={`mailto:${contactDetails.email}`}
+                className="flex items-start gap-3 text-sm text-white/60 transition hover:text-white"
+              >
+                <Mail size={17} className="mt-0.5 shrink-0 text-cyan-400" />
+                <span className="break-all">{contactDetails.email}</span>
+              </a>
+
+              <a
+                href={`tel:${contactDetails.phone.replace(/\s/g, "")}`}
+                className="flex items-center gap-3 text-sm text-white/60 transition hover:text-white"
+              >
+                <Phone size={17} className="shrink-0 text-cyan-400" />
+                {contactDetails.phone}
+              </a>
+
+              <div className="flex items-center gap-3 text-sm text-white/60">
+                <MapPin size={17} className="shrink-0 text-cyan-400" />
+                {contactDetails.location}
+              </div>
             </div>
-          </div>
-          <div>
-            <h3 className="text-sm font-bold">{t('footer.contact')}</h3>
-            <div className="mt-6 space-y-4 text-sm text-slate-400">
-              <a href="mailto:hello@sarvamdigitals.com" className="flex items-center gap-3 transition hover:text-white"><Mail size={16} className="text-indigo-300" /> hello@sarvamdigitals.com</a>
-              <div className="flex items-center gap-3"><MapPin size={16} className="text-indigo-300" /> {t('footer.location')}</div>
-              <Link to="/contact" className="inline-flex items-center gap-2 pt-1 font-semibold text-white hover:text-indigo-300">{t('nav.talk')} <ArrowUpRight size={15} /></Link>
-            </div>
+
+            <Link
+              to="/get-quote"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-cyan-300 transition hover:text-white"
+            >
+              Start a Project
+              <ArrowUpRight size={16} />
+            </Link>
           </div>
         </div>
-        <div className="flex flex-col justify-between gap-3 pt-7 text-xs text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} SARVAM Digitals. {t('footer.rights')}</p>
-          <p>{t('footer.tagline')}</p>
+
+        <div className="flex flex-col justify-between gap-4 pt-7 text-xs text-white/40 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} SARVAM Digitals. All rights reserved.
+          </p>
+
+          <p>Designed with purpose. Built for growth.</p>
         </div>
       </div>
     </footer>
-  )
+  );
 }
+
+export default Footer;
